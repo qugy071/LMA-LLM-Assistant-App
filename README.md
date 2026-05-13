@@ -1,4 +1,4 @@
-# SIT305 D Task 10.1 - LLM-Enhanced Learning Assistant App
+# LLM-Enhanced Learning Assistant App
 
 This project extends the previous Task 6.1D LLM-Enhanced Learning Assistant App. It keeps the original Java/XML Android app structure and adds Task 10.1 features for backend-supported History, Profile Sharing, and Upgrade/Purchase.
 
