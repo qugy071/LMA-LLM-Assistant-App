@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.task61d.ui.auth.LoginFragment"
+        android:label="@string/login_title">
+        <action
+            android:id="@+id/action_loginFragment_to_registrationFragment"
+            app:destination="@id/registrationFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_dashboardFragment"
+            app:destination="@id/dashboardFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registrationFragment"
+        android:name="com.example.task61d.ui.auth.RegistrationFragment"
+        android:label="@string/register_title">
+        <action
+            android:id="@+id/action_registrationFragment_to_interestsFragment"
+            app:destination="@id/interestsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/interestsFragment"
+        android:name="com.example.task61d.ui.auth.InterestsFragment"
+        android:label="@string/interests_title">
+        <action
+            android:id="@+id/action_interestsFragment_to_dashboardFragment"
+            app:destination="@id/dashboardFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.example.task61d.ui.dashboard.DashboardFragment"
+        android:label="@string/dashboard_title">
+        <action
+            android:id="@+id/action_dashboardFragment_to_quizFragment"
+            app:destination="@id/quizFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_interestsFragment"
+            app:destination="@id/interestsFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_profileFragment"
+            app:destination="@id/profileFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_historyFragment"
+            app:destination="@id/historyFragment" />
+        <action
+            android:id="@+id/action_dashboardFragment_to_upgradeFragment"
+            app:destination="@id/upgradeFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.task61d.ui.profile.ProfileFragment"
+        android:label="@string/profile_title" />
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.example.task61d.ui.history.HistoryFragment"
+        android:label="@string/history_title" />
+
+    <fragment
+        android:id="@+id/upgradeFragment"
+        android:name="com.example.task61d.ui.upgrade.UpgradeFragment"
+        android:label="@string/upgrade_title" />
+
+    <fragment
+        android:id="@+id/quizFragment"
+        android:name="com.example.task61d.ui.quiz.QuizFragment"
+        android:label="@string/quiz_title">
+        <action
+            android:id="@+id/action_quizFragment_to_resultsFragment"
+            app:destination="@id/resultsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/resultsFragment"
+        android:name="com.example.task61d.ui.results.ResultsFragment"
+        android:label="@string/results_title">
+        <action
+            android:id="@+id/action_resultsFragment_to_dashboardFragment"
+            app:destination="@id/dashboardFragment" />
+    </fragment>
+</navigation>

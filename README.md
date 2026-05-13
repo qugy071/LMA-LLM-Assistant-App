@@ -1,93 +1,151 @@
-# Task 6.1D - LLM-Enhanced Learning Assistant App
+# SIT305 D Task 10.1 - LLM-Enhanced Learning Assistant App
 
-An Android Studio project for a university assignment that demonstrates a student-focused learning assistant using Java, XML layouts, dummy backend-style repositories, and mock LLM learning utilities.
+This project extends the previous Task 6.1D LLM-Enhanced Learning Assistant App. It keeps the original Java/XML Android app structure and adds Task 10.1 features for backend-supported History, Profile Sharing, and Upgrade/Purchase.
+
+## Project Overview
+
+The Android app is built with Java, XML layouts, AndroidX Navigation, ViewModel, LiveData, RecyclerView, Room, Retrofit, and Material Components. The backend is a Node.js/Express API connected to MongoDB Atlas through Mongoose.
+
+The project is arranged as:
+
+```text
+.
+├── app/                 Android app source
+├── backend/             Express + MongoDB backend
+├── build.gradle         Android root Gradle file
+├── settings.gradle      Android project settings
+└── README.md
+```
 
 ## Features
 
-- Login screen with dummy authentication and validation
-- Registration screen with input validation
-- Interests selection flow with multi-select support
-- Dashboard with recommended lessons and learning history
-- Generated quiz with three multiple-choice questions
-- Results screen with score summary and answer review
-- LLM-style learning utilities integrated into the learning flow:
-  - Summarize a lesson
-  - Suggest a 7-day study plan
-  - Generate a hint for a quiz question
-  - Explain why an answer was correct or incorrect
-- Prompt, response, loading, error, and retry states are displayed in the UI
+- Existing Task 6.1D login, registration, interest selection, dashboard, generated quiz, results, and mock LLM learning support.
+- Profile Page showing backend profile statistics.
+- History Page showing MongoDB-backed learning history records.
+- Share Profile flow using a backend-generated public profile URL, QR code generation, and Android native Sharesheet.
+- Upgrade Account Page with Starter, Intermediate, and Advanced plans.
+- Test-mode purchase flow backed by `POST /api/purchase` and MongoDB plan updates.
+- Loading, success, empty, retry, and error states for backend-driven screens.
+- Public profile sharing only exposes non-sensitive public stats.
 
 ## Tech Stack
+
+Android:
 
 - Java
 - XML layouts
 - AndroidX Navigation Component
-- RecyclerView
 - ViewModel + LiveData
-- Repository/service abstraction
-- Mock LLM service with delayed callback responses
+- RecyclerView
+- Room
+- Retrofit + Gson
+- OkHttp logging interceptor
+- ZXing QR code generation
+- FileProvider for safe temporary QR image sharing
 
-## Project Structure
+Backend:
 
-```text
-app/src/main/java/com/example/task61d/
-├── data/
-│   ├── local/
-│   ├── model/
-│   ├── repository/
-│   └── service/
-├── ui/
-│   ├── auth/
-│   ├── common/
-│   ├── dashboard/
-│   ├── quiz/
-│   ├── results/
-│   ├── viewmodel/
-│   └── MainActivity.java
-└── util/
+- Node.js
+- Express
+- MongoDB Atlas
+- Mongoose
+- dotenv
+- CORS
+- Morgan logging
+
+## Backend Setup
+
+```bash
+cd backend
+npm install
+cp .env.example .env
+npm run dev
 ```
+
+Set `backend/.env` before running:
+
+```env
+PORT=3000
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-host>/<database-name>?retryWrites=true&w=majority
+PUBLIC_BASE_URL=http://10.0.2.2:3000
+CORS_ORIGIN=*
+```
+
+Use `PUBLIC_BASE_URL=http://10.0.2.2:3000` for Android Emulator demos. Use a deployed backend URL, ngrok URL, or your computer's LAN IP for real-device demos.
+
+Do not commit `backend/.env`.
+
+## Android Setup
+
+1. Open this project folder in Android Studio, the folder containing `settings.gradle`, `app/`, and `backend/`.
+2. Allow Gradle Sync to finish.
+3. Use an emulator or Android device.
+4. Start the backend before testing backend-driven screens.
+5. Run the `app` configuration.
+
+The emulator backend URL is configured in `gradle.properties`:
+
+```properties
+BACKEND_BASE_URL=http://10.0.2.2:3000/
+```
+
+For a physical device, replace it with a deployed URL or your Mac's local network URL, then rebuild the app.
 
 ## Demo Credentials
 
 - Username: `student`
 - Password: `student123`
 
-## User Flow
+## API Endpoints
 
-1. Login -> Dashboard
-2. Need an Account? -> Registration -> Interests -> Dashboard
-3. Dashboard -> Generated Quiz -> Results -> Dashboard
+- `GET /api/health`
+- `POST /api/history`
+- `GET /api/history/:userId`
+- `GET /api/profile/:userId`
+- `POST /api/share-profile`
+- `GET /api/public-profile/:shareToken`
+- `POST /api/purchase`
 
-## Mock LLM Notes
+Example purchase request:
 
-The app uses `LlmRepository` and `MockLlmService` to simulate a backend-integrated LLM workflow. Responses are asynchronous and support:
+```json
+{
+  "userId": "student",
+  "planName": "Advanced",
+  "username": "student",
+  "email": "student@example.com"
+}
+```
 
-- loading state
-- successful response display
-- failure state
-- retry action
+Example share request:
 
-The 7-day study plan intentionally fails on the first attempt so retry handling is easy to demonstrate during marking.
+```json
+{
+  "userId": "student",
+  "username": "student"
+}
+```
 
-## How to Run
+The public profile response only returns safe public data, such as username, question totals, correct/incorrect counts, learning progress, streak, and current plan.
 
-1. Open Android Studio.
-2. Select `Open` and choose the `Task6_1D_LearningAssistant` folder.
-3. Allow Gradle Sync to complete.
-4. If prompted for an Android SDK, use API level 34.
-5. Run the `app` configuration on an emulator or Android device.
+## Demo Flow
 
-## Suggested Demo Path
+1. Start the backend with `npm run dev`.
+2. Run the Android app on the emulator.
+3. Log in with `student / student123`.
+4. Show the original Dashboard, recommended lessons, mock LLM summary, study plan retry, quiz, and results.
+5. Complete a quiz so history records are posted to MongoDB.
+6. Open History and expand one record to show question, LLM answer, selected answer, correct answer, correctness, and created time.
+7. Open Profile and show backend-loaded stats.
+8. Tap Prepare Share Profile, show the QR bottom sheet, share link, share QR image, and open the public profile URL.
+9. Open Upgrade Account, choose Intermediate or Advanced, and show the plan update success.
+10. Return to Profile and show the updated current plan.
 
-1. Log in with the demo account.
-2. On the dashboard, tap `Summarize This Lesson`.
-3. Tap `Suggest 7-Day Study Plan` and show the failure state, then tap `Retry`.
-4. Start the quiz and answer the questions.
-5. Tap `Generate Hint for Question 1`.
-6. Submit the quiz and open the explanation on the results screen.
+## Limitations
 
-## Notes
+- The LLM responses remain mocked from Task 6.1D.
+- Upgrade/Purchase is an academic test-mode flow. It updates MongoDB account plan status but does not process real card payments.
+- Local emulator URLs use `10.0.2.2`; real devices require a deployed URL, ngrok URL, or LAN IP.
+- Public profile URLs are JSON API responses, not a styled public web page.
+- MongoDB Atlas credentials must be configured locally in `.env`.
 
-- The backend is mocked for assignment purposes.
-- The architecture is designed so the mock services can be replaced later with real API calls.
-- The codebase is intentionally beginner-friendly while still using clean separation of concerns.
